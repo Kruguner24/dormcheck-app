@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DormCheck // CYBER-HUD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-cyan: #00f0ff;
+      --neon-pink: #ff2a6d;
+      --neon-purple: #c84bff;
+      --neon-green: #00ff9d;
+      --neon-amber: #ffbe0b;
+      --neon-orange: #ff6b00;
+      --bg-dark: #05070e;
+    }
+
+    body {
+      font-family: 'Chakra Petch', sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 90%, rgba(255, 42, 109, 0.10), transparent 35%),
+        linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      color: #e2f1ff;
+    }
+
+    .cyber-header {
+      background: rgba(8, 12, 24, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+      box-shadow: 0 4px 25px rgba(0, 240, 255, 0.12);
+    }
+
+    .cyber-card {
+      background: linear-gradient(145deg, rgba(14, 21, 39, 0.9), rgba(8, 11, 22, 0.95));
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .cyber-card:hover {
+      border-color: rgba(0, 240, 255, 0.55);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.18);
+    }
+
+    .cyber-stat {
+      background: rgba(10, 16, 30, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cyber-stat::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    .cyber-btn {
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+      transition: all 0.15s ease;
+    }
+
+    .cyber-btn:active {
+      transform: scale(0.95);
+    }
+
+    .glow-text {
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.7), 0 0 20px rgba(0, 240, 255, 0.35);
+    }
+
+    .neon-cyan-active {
+      background: rgba(0, 240, 255, 0.18);
+      border: 1px solid #00f0ff;
+      color: #00f0ff;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
+    }
+    .neon-green-active {
+      background: rgba(0, 255, 157, 0.18);
+      border: 1px solid #00ff9d;
+      color: #00ff9d;
+      box-shadow: 0 0 12px rgba(0, 255, 157, 0.45);
+    }
+    .neon-red-active {
+      background: rgba(255, 42, 109, 0.2);
+      border: 1px solid #ff2a6d;
+      color: #ff5c8d;
+      box-shadow: 0 0 12px rgba(255, 42, 109, 0.45);
+    }
+    .neon-amber-active {
+      background: rgba(255, 190, 11, 0.18);
+      border: 1px solid #ffbe0b;
+      color: #ffcf40;
+      box-shadow: 0 0 12px rgba(255, 190, 11, 0.45);
+    }
+    .neon-orange-active {
+      background: rgba(255, 107, 0, 0.2);
+      border: 1px solid #ff6b00;
+      color: #ff8c3a;
+      box-shadow: 0 0 12px rgba(255, 107, 0, 0.45);
+    }
+    .neon-purple-active {
+      background: rgba(200, 75, 255, 0.2);
+      border: 1px solid #c84bff;
+      color: #dc8cff;
+      box-shadow: 0 0 12px rgba(200, 75, 255, 0.45);
+    }
+
+    .cyber-footer {
+      background: rgba(6, 9, 18, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(0, 240, 255, 0.3);
+      box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.6);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    .pulse-dot {
+      animation: pulseDot 1.6s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-cyan-500 selection:text-black">
+
+  <!-- Header HUD -->
+  <header class="cyber-header p-4 sticky top-0 z-20">
+    <div class="flex justify-between items-center mb-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 pulse-dot shadow-[0_0_8px_#00f0ff]"></span>
+          <h1 class="text-xl font-bold tracking-wider text-cyan-300 glow-text">DORMCHECK</h1>
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded border border-pink-500/60 text-pink-400 bg-pink-500/10 tracking-widest">v2.0</span>
+        </div>
+        <p class="text-[11px] text-cyan-100/60 tracking-widest uppercase mt-0.5">ระบบเช็กชื่อหอนอน // CYBER-HUD</p>
+      </div>
+      <div class="text-right">
+        <div id="todayDate" class="text-[11px] font-semibold text-amber-300 tracking-wide"></div>
+        <select id="dormSelect" onchange="renderList()" class="mt-1 bg-[#0b1224] border border-cyan-500/40 text-cyan-200 text-xs rounded-md px-2 py-1 outline-none focus:border-cyan-300 focus:shadow-[0_0_10px_rgba(0,240,255,0.3)]">
+          <option value="หอนอน 1">หอนอน 1</option>
+          <option value="หอนอน 2">หอนอน 2</option>
+          <option value="หอนอน 3">หอนอน 3</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- สรุปยอด 6 ช่อง -->
+    <div class="grid grid-cols-6 gap-1 text-center text-[10px]">
+      <div class="cyber-stat p-1.5 text-slate-300">
+        <div class="opacity-70">ทั้งหมด</div>
+        <div id="sumAll" class="font-bold text-sm text-white">0</div>
+      </div>
+      <div class="cyber-stat p-1.5 text-[#00ff9d]">
+        <div class="opacity-80">มา</div>
+        <div id="sumPresent" class="font-bold text-sm">0</div>
+      </div>
+      <div class="cyber-stat p-1.5 text-[#ff2a6d]">
+        <div class="opacity-80">ขาด</div>
+        <div id="sumAbsent" class="font-bold text-sm">0</div>
+      </div>
+      <div class="cyber-stat p-1.5 text-[#ffbe0b]">
+        <div class="opacity-80">ลา/ป่วย</div>
+        <div id="sumLeave" class="font-bold text-sm">0</div>
+      </div>
+      <div class="cyber-stat p-1.5 text-[#00f0ff]">
+        <div class="opacity-80">กลับบ้าน</div>
+        <div id="sumHome" class="font-bold text-sm">0</div>
+      </div>
+      <div class="cyber-stat p-1.5 text-[#c84bff]">
+        <div class="opacity-80">กิจกรรม</div>
+        <div id="sumActivity" class="font-bold text-sm">0</div>
+      </div>
+    </div>
+
+    <!-- ค้นหา + เพิ่มรายชื่อ -->
+    <div class="flex gap-2 mt-3">
+      <div class="relative flex-1">
+        <input id="searchInput" oninput="renderList()" type="text" placeholder="ค้นหาชื่อ หรือเลขห้อง..."
+          class="w-full bg-[#0a1122] border border-cyan-500/30 rounded-lg px-3 py-2 text-sm text-cyan-50 placeholder-slate-500 outline-none focus:border-cyan-400 focus:shadow-[0_0_12px_rgba(0,240,255,0.25)]">
+      </div>
+      <button onclick="openAddModal()"
+        class="cyber-btn bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400 text-cyan-200 font-bold px-3.5 rounded text-sm shadow-[0_0_12px_rgba(0,240,255,0.25)]">
+        + เพิ่ม
+      </button>
+    </div>
+  </header>
+
+  <!-- รายชื่อนักเรียน -->
+  <main id="studentList" class="p-3 flex flex-col gap-3 flex-1"></main>
+
+  <!-- แถบปุ่มด้านล่าง -->
+  <footer class="cyber-footer fixed bottom-0 left-0 right-0 p-3 flex gap-2.5 z-20">
+    <button onclick="markAllPresent()"
+      class="cyber-btn flex-1 bg-emerald-500/20 hover:bg-emerald-500/35 border border-[#00ff9d] text-[#00ff9d] py-2.5 font-bold text-sm shadow-[0_0_15px_rgba(0,255,157,0.2)] tracking-wide">
+      ✓ เช็กมาทั้งหมด
+    </button>
+    <button onclick="exportCSV()"
+      class="cyber-btn flex-1 bg-cyan-500/20 hover:bg-cyan-500/35 border border-[#00f0ff] text-[#00f0ff] py-2.5 font-bold text-sm shadow-[0_0_15px_rgba(0,240,255,0.2)] tracking-wide">
+      ⬇ ส่งออก CSV
+    </button>
+  </footer>
+
+  <!-- Modal เพิ่มนักเรียน -->
+  <div id="addModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="cyber-card p-5 w-full max-w-sm border-cyan-400/50">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-cyan-300 glow-text">เพิ่มข้อมูลนักเรียน</h2>
+        <span class="text-[10px] text-cyan-400/70 tracking-widest">NEW ENTRY</span>
+      </div>
+      <label class="text-[11px] text-slate-400 mb-1 block">ชื่อ-นามสกุล</label>
+      <input id="newName" type="text" placeholder="เช่น นายสมศักดิ์ ใจดี"
+        class="w-full bg-[#0a1122] border border-cyan-500/30 rounded-lg px-3 py-2 mb-3 text-sm text-white outline-none focus:border-cyan-400">
+      <label class="text-[11px] text-slate-400 mb-1 block">เลขห้อง / ชั้น</label>
+      <input id="newRoom" type="text" placeholder="เช่น ห้อง 101"
+        class="w-full bg-[#0a1122] border border-cyan-500/30 rounded-lg px-3 py-2 mb-5 text-sm text-white outline-none focus:border-cyan-400">
+      <div class="flex gap-2">
+        <button onclick="closeAddModal()" class="cyber-btn flex-1 bg-slate-800 border border-slate-600 text-slate-300 py-2 text-sm font-semibold">ยกเลิก</button>
+        <button onclick="addStudent()" class="cyber-btn flex-1 bg-cyan-500/25 border border-cyan-400 text-cyan-200 font-bold py-2 text-sm shadow-[0_0_12px_rgba(0,240,255,0.3)]">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const todayKey = new Date().toISOString().split('T')[0];
+    document.getElementById('todayDate').innerText = new Date().toLocaleDateString('th-TH', {
+      day: 'numeric', month: 'short', year: 'numeric'
+    });
+
+    const defaultStudents = [
+      { id: 1, dorm: 'หอนอน 1', room: '101', name: 'นายสมศักดิ์ ใจดี' },
+      { id: 2, dorm: 'หอนอน 1', room: '101', name: 'นายธนกฤต รักเรียน' },
+      { id: 3, dorm: 'หอนอน 1', room: '102', name: 'นายอนุรักษ์ มั่นคง' },
+      { id: 4, dorm: 'หอนอน 2', room: '201', name: 'นายวรันทร ศรีสุข' }
+    ];
+
+    let students = JSON.parse(localStorage.getItem('dc_students')) || defaultStudents;
+    let records = JSON.parse(localStorage.getItem('dc_records')) || {};
+    if (!records[todayKey]) records[todayKey] = {};
+
+    const statuses = [
+      { key: 'มา', activeClass: 'neon-green-active', badgeColor: 'text-[#00ff9d] border-[#00ff9d]/50 bg-[#00ff9d]/10' },
+      { key: 'ขาด', activeClass: 'neon-red-active', badgeColor: 'text-[#ff5c8d] border-[#ff2a6d]/50 bg-[#ff2a6d]/10' },
+      { key: 'ลา', activeClass: 'neon-amber-active', badgeColor: 'text-[#ffcf40] border-[#ffbe0b]/50 bg-[#ffbe0b]/10' },
+      { key: 'ป่วย', activeClass: 'neon-orange-active', badgeColor: 'text-[#ff8c3a] border-[#ff6b00]/50 bg-[#ff6b00]/10' },
+      { key: 'กลับบ้าน', activeClass: 'neon-cyan-active', badgeColor: 'text-[#00f0ff] border-[#00f0ff]/50 bg-[#00f0ff]/10' },
+      { key: 'ร่วมกิจกรรม', activeClass: 'neon-purple-active', badgeColor: 'text-[#dc8cff] border-[#c84bff]/50 bg-[#c84bff]/10' }
+    ];
+
+    function saveData() {
+      localStorage.setItem('dc_students', JSON.stringify(students));
+      localStorage.setItem('dc_records', JSON.stringify(records));
+    }
+
+    function setStatus(id, status) {
+      records[todayKey][id] = status;
+      saveData();
+      renderList();
+    }
+
+    function markAllPresent() {
+      const dorm = document.getElementById('dormSelect').value;
+      students.filter(s => s.dorm === dorm).forEach(s => {
+        records[todayKey][s.id] = 'มา';
+      });
+      saveData();
+      renderList();
+    }
+
+    function deleteStudent(id) {
+      if (!confirm('ลบรายชื่อนี้ออกจากหอนอนใช่ไหม?')) return;
+      students = students.filter(s => s.id !== id);
+      saveData();
+      renderList();
+    }
+
+    function openAddModal() {
+      document.getElementById('addModal').classList.remove('hidden');
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').classList.add('hidden');
+    }
+
+    function addStudent() {
+      const name = document.getElementById('newName').value.trim();
+      const room = document.getElementById('newRoom').value.trim() || '-';
+      const dorm = document.getElementById('dormSelect').value;
+      if (!name) return alert('กรุณากรอกชื่อ-นามสกุล');
+      students.push({ id: Date.now(), dorm, room, name });
+      saveData();
+      document.getElementById('newName').value = '';
+      document.getElementById('newRoom').value = '';
+      closeAddModal();
+      renderList();
+    }
+
+    function renderList() {
+      const dorm = document.getElementById('dormSelect').value;
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const container = document.getElementById('studentList');
+      container.innerHTML = '';
+
+      const dormStudents = students.filter(s => s.dorm === dorm);
+      const filtered = dormStudents.filter(s =>
+        s.name.toLowerCase().includes(q) || s.room.toLowerCase().includes(q)
+      );
+
+      let cPresent = 0, cAbsent = 0, cLeave = 0, cHome = 0, cActivity = 0;
+      dormStudents.forEach(s => {
+        const st = records[todayKey][s.id];
+        if (st === 'มา') cPresent++;
+        else if (st === 'ขาด') cAbsent++;
+        else if (st === 'ลา' || st === 'ป่วย') cLeave++;
+        else if (st === 'กลับบ้าน') cHome++;
+        else if (st === 'ร่วมกิจกรรม') cActivity++;
+      });
+
+      document.getElementById('sumAll').innerText = dormStudents.length;
+      document.getElementById('sumPresent').innerText = cPresent;
+      document.getElementById('sumAbsent').innerText = cAbsent;
+      document.getElementById('sumLeave').innerText = cLeave;
+      document.getElementById('sumHome').innerText = cHome;
+      document.getElementById('sumActivity').innerText = cActivity;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="cyber-card text-center text-cyan-200/50 text-sm py-10 tracking-wider">NO DATA FOUND IN ${dorm}</div>`;
+        return;
+      }
+
+      filtered.forEach(s => {
+        const current = records[todayKey][s.id] || '';
+        const matchedStatus = statuses.find(st => st.key === current);
+        const badgeStyle = matchedStatus
+          ? matchedStatus.badgeColor
+          : 'text-slate-400 border-slate-700 bg-slate-800/60';
+
+        const card = document.createElement('div');
+        card.className = 'cyber-card p-3.5';
+        card.innerHTML = `
+          <div class="flex justify-between items-start mb-2.5">
+            <div>
+              <div class="font-bold text-sm text-white tracking-wide">${s.name}</div>
+              <div class="text-[11px] text-cyan-300/60 mt-0.5">ROOM ${s.room} // ${s.dorm}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${badgeStyle}">
+                ${current || 'รอเช็ก'}
+              </span>
+              <button onclick="deleteStudent(${s.id})" class="text-xs text-slate-500 hover:text-rose-400 px-1">✕</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            ${statuses.map(st => `
+              <button onclick="setStatus(${s.id}, '${st.key}')"
+                class="cyber-btn py-1.5 text-[11px] font-bold ${current === st.key ? st.activeClass : 'bg-[#0b1326] border border-slate-700/80 text-slate-300 hover:border-cyan-500/50'}">
+                ${st.key}
+              </button>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function exportCSV() {
+      const dorm = document.getElementById('dormSelect').value;
+      const rows = [['วันที่', 'หอนอน', 'ห้อง', 'ชื่อ-นามสกุล', 'สถานะ']];
+      students.filter(s => s.dorm === dorm).forEach(s => {
+        rows.push([todayKey, s.dorm, s.room, s.name, records[todayKey][s.id] || 'ยังไม่เช็ก']);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `DormCheck_${dorm}_${todayKey}.csv`;
+      a.click();
+    }
+
+    renderList();
+  </script>
+</body>
+</html>
